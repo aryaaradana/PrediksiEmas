@@ -225,6 +225,9 @@ if (saved_model_fit is not None and
 # ════════════════════════════════════════════════════════════════
 # SIDEBAR
 # ════════════════════════════════════════════════════════════════
+st.sidebar.markdown("## 🥇 LOGAM MULIA EMAS ANTAM")
+st.sidebar.markdown("### Sistem Prediksi Harga · ARIMA")
+st.sidebar.markdown("---")
 st.sidebar.title("Navigasi")
 halaman = st.sidebar.radio(
     "Pilih Halaman",
@@ -233,8 +236,14 @@ halaman = st.sidebar.radio(
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Urutan Penggunaan:**")
 st.sidebar.markdown("1. Upload dataset CSV")
+st.sidebar.markdown("   *(format: kolom tanggal & harga, minimal 2018–sekarang)*")
 st.sidebar.markdown("2. Klik **Proses Model ARIMA**")
-st.sidebar.markdown("3. Buka halaman Prediksi atau Evaluasi")
+st.sidebar.markdown("   *(proses otomatis ±30–60 detik)*")
+st.sidebar.markdown("3. Buka halaman **Prediksi**")
+st.sidebar.markdown("   *(pilih jumlah bulan → klik Jalankan Prediksi)*")
+st.sidebar.markdown("   ⚠️ *Prediksi dimulai dari bulan setelah data terakhir*")
+st.sidebar.markdown("   *(contoh: jika data terakhir Nov 2025, prediksi mulai Des 2025)*")
+st.sidebar.markdown("4. Buka halaman **Evaluasi** untuk melihat akurasi model")
 
 if st.session_state.best_order is not None:
     mape_ss = st.session_state.mape
@@ -253,7 +262,10 @@ if st.session_state.best_order is not None:
 # HALAMAN 1 — INPUT DATASET
 # ════════════════════════════════════════════════════════════════
 if halaman == "1. Input Dataset":
-    st.title("Input Dataset")
+    st.title("🥇 LOGAM MULIA EMAS ANTAM")
+    st.subheader("Sistem Prediksi Harga Emas Antam Berbasis ARIMA")
+    st.markdown("---")
+    st.header("Input Dataset")
 
     # Banner jika model sudah aktif dari pkl
     if st.session_state.model_fit is not None and saved_model_fit is not None:
@@ -442,7 +454,10 @@ if halaman == "1. Input Dataset":
 # HALAMAN 2 — PREDIKSI HARGA EMAS
 # ════════════════════════════════════════════════════════════════
 elif halaman == "2. Prediksi Harga Emas":
-    st.title("Prediksi Harga Emas Antam")
+    st.title("🥇 LOGAM MULIA EMAS ANTAM")
+    st.subheader("Sistem Prediksi Harga Emas Antam Berbasis ARIMA")
+    st.markdown("---")
+    st.header("Prediksi Harga Emas Antam")
     st.markdown("---")
 
     if st.session_state.model_fit is None:
@@ -473,6 +488,12 @@ elif halaman == "2. Prediksi Harga Emas":
 
     st.markdown("---")
     st.subheader("Pilih Periode Prediksi")
+    st.info(
+        f"⚠️ **Catatan:** Prediksi dimulai dari bulan setelah data terakhir dataset Anda.\n\n"
+        f"Data terakhir yang tersedia: **{last_date.strftime('%B %Y')}** "
+        f"(Harga: Rp {last_price:,.0f}/gram)\n\n"
+        f"Prediksi pertama akan dimulai dari **{(last_date + pd.DateOffset(months=1)).strftime('%B %Y')}**."
+    )
     n_bulan = st.slider(
         "Jumlah bulan yang ingin diprediksi:",
         min_value=1, max_value=24, value=12, step=1
@@ -543,7 +564,10 @@ elif halaman == "2. Prediksi Harga Emas":
 # HALAMAN 3 — EVALUASI MODEL
 # ════════════════════════════════════════════════════════════════
 elif halaman == "3. Evaluasi Model":
-    st.title("Evaluasi Model ARIMA")
+    st.title("🥇 LOGAM MULIA EMAS ANTAM")
+    st.subheader("Sistem Prediksi Harga Emas Antam Berbasis ARIMA")
+    st.markdown("---")
+    st.header("Evaluasi Model ARIMA")
     st.markdown("---")
 
     if st.session_state.model_fit is None:
