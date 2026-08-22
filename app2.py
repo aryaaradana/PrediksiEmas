@@ -235,7 +235,7 @@ halaman = st.sidebar.radio(
 )
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Urutan Penggunaan:**")
-st.sidebar.markdown("1. Upload dataset CSV")
+st.sidebar.markdown("1. Upload dataset CSV (Opsional)")
 st.sidebar.markdown("   *(format: kolom tanggal & harga, minimal 2018–sekarang)*")
 st.sidebar.markdown("2. Klik **Proses Model ARIMA**")
 st.sidebar.markdown("   *(proses otomatis ±30–60 detik)*")
